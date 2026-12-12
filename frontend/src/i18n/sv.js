@@ -1030,7 +1030,7 @@ export const sv = {
     nameLabel: "Namn",
     namePlaceholder: "Ditt namn",
     emailLabel: "E-post",
-    emailPlaceholder: "namn@mail.online",
+    emailPlaceholder: "namn@mail.se",
     phoneLabel: "Telefonnummer",
     phonePlaceholder: "070-000 00 00",
 
