@@ -24,6 +24,9 @@
  *    sida utifrån adressen, så en väg som saknas i vercel.json syns fortfarande
  *    för besökaren, bara med fel statuskod.
  *  - sitemap.xml: varje prerendrad sida som ska indexeras, med hreflang.
+ *  - llms.txt: public/llms.txt (som Vite redan kopierat till dist) får en
+ *    lista över studiosidorna i sitemapen, med sidornas egna titlar. En studio
+ *    som döljs försvinner då ur filen vid nästa bygge, precis som ur sitemapen.
  *
  * Run: node prerender.mjs  (called automatically by "postbuild" npm script)
  */
@@ -264,6 +267,23 @@ ${entries.join("\n")}
 `;
 }
 
+/** Sidtitel utan " | Ink Revenue"; hakparenteser skulle bryta Markdown-länken. */
+function llmsLinkTitle(title) {
+  return String(title).replace(/\s*\|\s*Ink Revenue\s*$/, "").replace(/[[\]]/g, "");
+}
+
+function appendStudiosToLlmsTxt(entries) {
+  const file = path.join(distDir, "llms.txt");
+  if (!fs.existsSync(file) || !entries.length) return 0;
+
+  const lines = entries.map(
+    ({ route, title, description }) =>
+      `- [${llmsLinkTitle(title)}](${SITE_URL}${route})${description ? `: ${description}` : ""}`
+  );
+  fs.appendFileSync(file, `\n## Tatueringsstudios på Ink Revenue\n\n${lines.join("\n")}\n`, "utf-8");
+  return lines.length;
+}
+
 async function main() {
   // Read the HTML shell produced by vite build
   const htmlShell = fs.readFileSync(path.join(distDir, "index.html"), "utf-8");
@@ -284,6 +304,8 @@ async function main() {
   // Antal språk där rutten renderades och får indexeras. Bara rutter med
   // båda språken kommer med i sitemapen (hreflang-paren måste finnas).
   const indexable = new Map(routes.map((route) => [route, 0]));
+  // Studiosidornas svenska titel och beskrivning, till llms.txt.
+  const studioSummaries = new Map();
 
   for (const language of LANGUAGES) {
     for (const route of routes) {
@@ -317,6 +339,9 @@ async function main() {
       fs.mkdirSync(outDir, { recursive: true });
       fs.writeFileSync(path.join(outDir, "index.html"), html, "utf-8");
       if (!metadata?.noIndex) indexable.set(route, indexable.get(route) + 1);
+      if (studioSlug && language === DEFAULT_LANGUAGE && metadata?.title) {
+        studioSummaries.set(route, { title: metadata.title, description: metadata.description });
+      }
       console.log(`[prerender] ✓ ${localizedRoute}`);
     }
   }
@@ -331,6 +356,13 @@ async function main() {
     .map(([route]) => route);
   fs.writeFileSync(path.join(distDir, "sitemap.xml"), buildSitemap(sitemapRoutes), "utf-8");
   console.log(`[prerender] ✓ sitemap.xml (${sitemapRoutes.length * LANGUAGES.length} adresser)`);
+
+  const llmsStudios = appendStudiosToLlmsTxt(
+    sitemapRoutes
+      .filter((route) => studioSummaries.has(route))
+      .map((route) => ({ route, ...studioSummaries.get(route) }))
+  );
+  console.log(`[prerender] ✓ llms.txt (${llmsStudios} studiosidor)`);
 
   console.log("[prerender] Done.");
 }

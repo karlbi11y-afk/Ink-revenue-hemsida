@@ -12,10 +12,10 @@ Disallow: /en/tid/
 Disallow: /en/betala/
 Disallow: /en/paminnelser/
 
-User-agent: GPTBot
-Disallow: /
-
-User-agent: Google-Extended
-Disallow: /
+# AI-crawlers (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended
+# m.fl.) är medvetet välkomna: sajten ska synas i AI-chattar och AI-sök.
+# Ge dem ingen egen User-agent-grupp. En egen grupp ersätter *-gruppen för den
+# boten, och då försvinner spärren mot de personliga länkarna ovan.
+# Sammanfattning för språkmodeller: /llms.txt
 
 Sitemap: https://www.inkrevenue.se/sitemap.xml
