@@ -39,7 +39,7 @@ export const LEGAL_DOCUMENTS = {
     eyebrow: "Integritetspolicy",
     title: "Så använder vi dina uppgifter",
     lead: "Vilka personuppgifter Ink Revenue behandlar, varför, hur länge och vilka rättigheter du har.",
-    updated: "2026-12-13",
+    updated: "2026-12-16",
     groups: [
       {
         heading: "Personuppgiftsansvarig",
@@ -59,7 +59,8 @@ export const LEGAL_DOCUMENTS = {
           "Erbjudanden från studion per mejl och sms, om du kryssat i rutan i formuläret: grund samtycke, som du återkallar genom att svara ”stopp” på ett mejl eller säga till studion.",
           "Strategisamtal och förfrågningar från företag: för att svara och ge ett erbjudande. Grund: åtgärder före avtal och berättigat intresse av att följa upp förfrågan. Raderas 24 månader efter senaste kontakten om det inte blir någon affär.",
           "Studiokonton: för att leverera tjänsten och fakturera. Grund: avtal och bokföringslagen. Fakturor och underlag sparas i sju år.",
-          "Var förfrågan kom ifrån (sida, hänvisande länk, kampanj): för att visa studion källan och räkna ut provisionen. Grund: berättigat intresse. Sparas lika länge som förfrågan."
+          "Var förfrågan kom ifrån (sida, hänvisande länk, kampanj): för att visa studion källan och räkna ut provisionen. Grund: berättigat intresse. Sparas lika länge som förfrågan.",
+          "Studior vi kontaktar om Ink Revenue (studions namn, adress, telefon, e-post, webbplats och sociala profiler, som kan avse en person): för att erbjuda Ink Revenue. Uppgifterna kommer från studions webbplats, OpenStreetMap och Google Maps. Grund: berättigat intresse av att marknadsföra Ink Revenue till företag. Raderas 12 månader efter att vi hämtade dem eller senast hade kontakt. Har du tackat nej sparar vi e-postadressen på en spärrlista, så att vi inte kontaktar dig igen."
         ]
       },
       {
@@ -77,7 +78,7 @@ export const LEGAL_DOCUMENTS = {
       {
         heading: "Mottagare",
         paragraphs: [
-          `Studion du skickar förfrågan till, och leverantörer som behandlar uppgifter åt oss: Google Cloud och Firebase (databas och filer), Railway och Vercel (drift), Resend (e-post), 46elks (sms), Stripe (betalningar), Sentry (felrapporter) och Google Fonts (typsnitt).${PIXEL_ON ? " Godkänner du cookies även Meta, se ovan." : ""}`
+          `Studion du skickar förfrågan till, och leverantörer som behandlar uppgifter åt oss: Google Cloud och Firebase (databas och filer), Railway och Vercel (drift), Resend (e-post), 46elks (sms), Stripe (betalningar), Anthropic (texten i mejlen till studior vi kontaktar), Sentry (felrapporter) och Google Fonts (typsnitt).${PIXEL_ON ? " Godkänner du cookies även Meta, se ovan." : ""}`
         ]
       },
       {
@@ -159,7 +160,8 @@ const LEGAL_DOCUMENTS_EN = {
           "Offers from the studio by email and text message, if you ticked the box in the form: basis consent, which you withdraw by replying “stop” to an email or telling the studio.",
           "Strategy calls and enquiries from businesses: to reply and make an offer. Basis: steps prior to a contract and legitimate interest in following up the enquiry. Deleted 24 months after the last contact if no deal is made.",
           "Studio accounts: to deliver the service and invoice. Basis: contract and the Swedish Bookkeeping Act. Invoices and records are kept for seven years.",
-          "Where the enquiry came from (page, referring link, campaign): to show the studio the source and calculate the commission. Basis: legitimate interest. Kept as long as the enquiry."
+          "Where the enquiry came from (page, referring link, campaign): to show the studio the source and calculate the commission. Basis: legitimate interest. Kept as long as the enquiry.",
+          "Studios we contact about Ink Revenue (the studio's name, address, phone number, email, website and social profiles, which may relate to a person): to offer Ink Revenue. The data comes from the studio's website, OpenStreetMap and Google Maps. Basis: legitimate interest in marketing Ink Revenue to businesses. Deleted 12 months after we collected it or last had contact. If you have declined, we keep the email address on a suppression list so that we don't contact you again."
         ]
       },
       {
@@ -177,7 +179,7 @@ const LEGAL_DOCUMENTS_EN = {
       {
         heading: "Recipients",
         paragraphs: [
-          `The studio you send the enquiry to, and suppliers that process data on our behalf: Google Cloud and Firebase (database and files), Railway and Vercel (hosting), Resend (email), 46elks (text messages), Stripe (payments), Sentry (error reports) and Google Fonts (fonts).${PIXEL_ON ? " If you accept cookies, also Meta, see above." : ""}`
+          `The studio you send the enquiry to, and suppliers that process data on our behalf: Google Cloud and Firebase (database and files), Railway and Vercel (hosting), Resend (email), 46elks (text messages), Stripe (payments), Anthropic (writing our emails to studios we contact), Sentry (error reports) and Google Fonts (fonts).${PIXEL_ON ? " If you accept cookies, also Meta, see above." : ""}`
         ]
       },
       {
