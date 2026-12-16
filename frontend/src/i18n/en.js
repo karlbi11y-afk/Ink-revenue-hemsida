@@ -57,8 +57,8 @@ export const en = {
     contactHeading: "Contact us:",
     phone: "Phone:",
     email: "Email:",
-    address: "Address:",
-    copyright: "© 2026 Ink Revenue. Operated by {{name}}, sole trader.",
+    copyright: "© 2026 Ink Revenue.",
+    companyDetails: "Company details",
     operatorNote: "This page is run by Ink Revenue ({{name}}, sole trader), {{address}}, {{email}}.",
     credit: "Web design by"
   },

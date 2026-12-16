@@ -59,9 +59,9 @@ export const sv = {
     contactHeading: "Kontakta oss:",
     phone: "Telefon:",
     email: "Mejl:",
-    address: "Adress:",
-    copyright: "© 2026 Ink Revenue. Drivs av {{name}}, enskild firma.",
-    // Betal- och erbjudandesidorna saknar sidfot. Raden ger samma uppgifter där.
+    copyright: "© 2026 Ink Revenue.",
+    companyDetails: "Företagsuppgifter",
+    // Bakom "Företagsuppgifter" i sidfoten och "Om sidan" på betal- och erbjudandesidorna.
     operatorNote: "Sidan drivs av Ink Revenue ({{name}}, enskild firma), {{address}}, {{email}}.",
     credit: "Webbdesign av"
   },

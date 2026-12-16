@@ -1,3 +1,4 @@
+import { useId, useState } from "react";
 import { SiteLink } from "../utils/siteRouter";
 import { useLanguage } from "../i18n/LanguageContext";
 import { LanguageSwitcher } from "./LanguageSwitcher";
@@ -14,6 +15,8 @@ const STYLE_LABELS_EN = { Traditionell: "Traditional" };
 
 export function SiteFooter() {
   const { t, isEnglish } = useLanguage();
+  const [operatorOpen, setOperatorOpen] = useState(false);
+  const operatorId = useId();
 
   return (
     <footer className="footer">
@@ -77,9 +80,6 @@ export function SiteFooter() {
           <p>
             {t("footer.email")} <a href="mailto:info@inkrevenue.se">info@inkrevenue.se</a>
           </p>
-          <p>
-            {t("footer.address")} {SITE_OPERATOR_ADDRESS}
-          </p>
         </div>
 
         <LanguageSwitcher className="lang-switch--footer" />
@@ -115,7 +115,27 @@ export function SiteFooter() {
           </a>
         </div>
 
-        <p className="footer__copy">{t("footer.copyright", { name: SITE_OPERATOR.name })}</p>
+        {/* Namn och adress (e-handelslagen 8 §) bakom en länk, på användarens
+            önskan: de ska inte stå framme på varje sida. */}
+        <p className="footer__copy">
+          {t("footer.copyright")}{" "}
+          <button
+            type="button"
+            className="footer__operator-toggle"
+            aria-expanded={operatorOpen}
+            aria-controls={operatorId}
+            onClick={() => setOperatorOpen((current) => !current)}
+          >
+            {t("footer.companyDetails")}
+          </button>
+        </p>
+        <p id={operatorId} className="footer__operator" hidden={!operatorOpen}>
+          {t("footer.operatorNote", {
+            name: SITE_OPERATOR.name,
+            address: SITE_OPERATOR_ADDRESS,
+            email: SITE_OPERATOR.email
+          })}
+        </p>
         <p className="footer__credit">
           {t("footer.credit")}{" "}
           <a href="https://webwork.se/" target="_blank" rel="noopener">

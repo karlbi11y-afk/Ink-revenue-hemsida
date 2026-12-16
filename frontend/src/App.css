@@ -2106,6 +2106,28 @@ h1 {
   color: rgba(255, 255, 255, 0.7);
 }
 
+.footer__operator-toggle {
+  padding: 2px 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.footer__operator-toggle:hover,
+.footer__operator-toggle:focus-visible {
+  color: #fff;
+}
+
+.footer__operator {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 4px;
+}
+
 .footer__credit {
   font-size: 0.8rem;
   color: rgba(255, 255, 255, 0.55);

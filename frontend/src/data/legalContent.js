@@ -25,7 +25,7 @@
  * En grupp har `paragraphs` och kan ha `items` (punktlista efter styckena).
  */
 
-import { SITE_OPERATOR, SITE_OPERATOR_ADDRESS } from "./siteOperator";
+import { SITE_OPERATOR } from "./siteOperator";
 import { META_PIXEL_ID } from "../utils/marketingConsent";
 
 // Styckena om Metas pixel står bara med när pixeln är påslagen, så att
@@ -44,7 +44,7 @@ export const LEGAL_DOCUMENTS = {
       {
         heading: "Personuppgiftsansvarig",
         paragraphs: [
-          `Ink Revenue drivs av ${SITE_OPERATOR.name}, enskild firma, ${SITE_OPERATOR_ADDRESS}, ${SITE_OPERATOR.email}.`,
+          `Ink Revenue drivs av ${SITE_OPERATOR.name}, enskild firma, ${SITE_OPERATOR.email}.`,
           "För bokningsförfrågningar till en studio är studion personuppgiftsansvarig och Ink Revenue behandlar uppgifterna för studions räkning."
         ]
       },
@@ -144,7 +144,7 @@ const LEGAL_DOCUMENTS_EN = {
       {
         heading: "Data controller",
         paragraphs: [
-          `Ink Revenue is run by ${SITE_OPERATOR.name}, sole trader, ${SITE_OPERATOR_ADDRESS}, Sweden, ${SITE_OPERATOR.email}.`,
+          `Ink Revenue is run by ${SITE_OPERATOR.name}, sole trader, Sweden, ${SITE_OPERATOR.email}.`,
           "For booking enquiries to a studio, the studio is the data controller and Ink Revenue processes the data on the studio's behalf."
         ]
       },

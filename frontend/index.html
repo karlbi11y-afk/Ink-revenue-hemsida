@@ -77,8 +77,9 @@
     <!-- JSON-LD: Organization + WebSite. Gäller varje sida. Sidornas egna
          scheman (startsidans tjänst och frågor, FAQ-sidan, studiosidorna,
          katalogen) läggs in av sidorna själva via useJsonLd, och prerender.mjs
-         skriver in dem i den statiska HTML:en. Adressen speglar
-         src/data/siteOperator.js och ska stämma exakt med Google-profilen. -->
+         skriver in dem i den statiska HTML:en. Ägarens namn och adress står
+         inte här med flit (användarens önskan 2026-12-16), se
+         src/data/siteOperator.js. -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -88,15 +89,6 @@
           "@id": "https://www.inkrevenue.se/#organization",
           "name": "Ink Revenue",
           "alternateName": "InkRevenue",
-          "legalName": "Theo Langborg",
-          "founder": { "@type": "Person", "name": "Theo Langborg" },
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Lämmenäs 104",
-            "postalCode": "612 91",
-            "addressLocality": "Finspång",
-            "addressCountry": "SE"
-          },
           "url": "https://www.inkrevenue.se/",
           "logo": {
             "@type": "ImageObject",
