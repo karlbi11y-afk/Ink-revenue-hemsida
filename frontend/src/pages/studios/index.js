@@ -33,7 +33,8 @@ import rkChair2400 from "../../assets/royalkave/studio-chair-2400.webp";
 //
 // To add a new customer:
 //   1. Add an entry below with their slug
-//   2. Set theme colors/fonts to match their website
+//   2. Set theme colors/fonts to match their website. New fonts go in src/fonts.css
+//      as our own files, never as a Google Fonts link.
 //   3. Set cardTheme.gradient to match their brand color for the catalog card.
 //      Keep it light (about 4 % at the top, 36 % at the bottom): the photo must
 //      stay visible (user, 2026-10-04; the old 55–92 % made photos near-black).
@@ -70,8 +71,6 @@ export const studioRegistry = {
       // logotypens Didone. Används än så länge bara av rubriken "Studion";
       // övriga rubriker står kvar i Barlow Condensed.
       fontDisplay: "'Playfair Display', 'Didot', 'Bodoni MT', Georgia, serif",
-      googleFonts:
-        "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Inter:wght@400;500&family=Playfair+Display:wght@900&display=swap",
       headingTransform: "uppercase",
       headingWeight: 900,
       borderRadius: 999,

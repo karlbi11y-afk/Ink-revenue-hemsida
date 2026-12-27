@@ -4,6 +4,7 @@ import App from "./AppShell.jsx";
 import { ErrorBoundary } from "./components/ErrorBoundary.jsx";
 import { getEntryReferrer } from "./i18n/languagePreference";
 import { isTestMode } from "./utils/testMode";
+import "./fonts.css";
 import "./App.css";
 
 // Språkskriptet i index.html håller på att byta till samma sida på besökarens

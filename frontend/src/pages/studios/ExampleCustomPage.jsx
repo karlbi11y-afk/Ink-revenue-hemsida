@@ -26,8 +26,7 @@ const THEME = {
   muted: "#888",           // dämpad text
   fontHeading: "'Bebas Neue', sans-serif",   // rubriktypsnitt
   fontBody: "'Inter', sans-serif",           // brödtexttypsnitt
-  // Google Fonts-länk för typsnitten ovan (klistra in i <style> nedan):
-  googleFonts: "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500&display=swap",
+  // Nya typsnitt läggs in som egna filer i src/fonts.css, aldrig som länk till Google Fonts.
 };
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -79,9 +78,6 @@ export function ExampleCustomPage({ slug }) {
 
   return (
     <>
-      {/* Ladda fonterna — byt URL mot kundspecifika typsnitt */}
-      <style>{`@import url('${THEME.googleFonts}');`}</style>
-
       <div style={{ background: THEME.bg, color: THEME.text, fontFamily: THEME.fontBody }}>
 
         {/* ── HERO ── */}

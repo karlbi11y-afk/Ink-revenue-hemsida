@@ -24,7 +24,6 @@ import { useLanguage } from "../../i18n/LanguageContext";
  * @property {string} [fontHeading]
  * @property {string} [fontBody]
  * @property {string} [fontDisplay]  märkets typsnitt för rubriken "Studion" (annars fontHeading)
- * @property {string} [googleFonts]
  * @property {'uppercase'|'none'} [headingTransform]
  * @property {number} [headingWeight]
  * @property {number|string} [borderRadius]
@@ -42,8 +41,6 @@ export const DEFAULT_THEME = {
   heroOverlay: "linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.1) 100%)",
   fontHeading: "'Barlow Condensed', 'Arial Narrow', Arial, sans-serif",
   fontBody: "'Inter', 'Helvetica Neue', Arial, sans-serif",
-  googleFonts:
-    "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Inter:wght@400;500&display=swap",
   headingTransform: "uppercase",
   headingWeight: 900,
   borderRadius: 999,
@@ -204,7 +201,6 @@ export function ThemedStudioPage({ slug, theme: themePartial = {}, photos = NO_P
 
   return (
     <>
-      {t.googleFonts && <style>{`@import url('${t.googleFonts}');`}</style>}
       <div style={{ background: t.bg, color: t.text, fontFamily: t.fontBody, margin: 0, padding: 0 }}>
 
         {/* ── HERO ── */}

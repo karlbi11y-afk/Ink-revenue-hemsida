@@ -39,7 +39,7 @@ export const LEGAL_DOCUMENTS = {
     eyebrow: "Integritetspolicy",
     title: "Så använder vi dina uppgifter",
     lead: "Vilka personuppgifter Ink Revenue behandlar, varför, hur länge och vilka rättigheter du har.",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
     groups: [
       {
         heading: "Personuppgiftsansvarig",
@@ -78,7 +78,7 @@ export const LEGAL_DOCUMENTS = {
       {
         heading: "Mottagare",
         paragraphs: [
-          `Studion du skickar förfrågan till, och leverantörer som behandlar uppgifter åt oss: Google Cloud och Firebase (databas och filer), Railway och Vercel (drift), Resend (e-post), 46elks (sms), Stripe (betalningar), Anthropic (texten i mejlen till studior vi kontaktar), Sentry (felrapporter) och Google Fonts (typsnitt).${PIXEL_ON ? " Godkänner du cookies även Meta, se ovan." : ""}`
+          `Studion du skickar förfrågan till, och leverantörer som behandlar uppgifter åt oss: Google Cloud och Firebase (databas och filer), Railway och Vercel (drift), Resend (e-post), 46elks (sms), Stripe (betalningar), Anthropic (texten i mejlen till studior vi kontaktar) och Sentry (felrapporter).${PIXEL_ON ? " Godkänner du cookies även Meta, se ovan." : ""}`
         ]
       },
       {
@@ -179,7 +179,7 @@ const LEGAL_DOCUMENTS_EN = {
       {
         heading: "Recipients",
         paragraphs: [
-          `The studio you send the enquiry to, and suppliers that process data on our behalf: Google Cloud and Firebase (database and files), Railway and Vercel (hosting), Resend (email), 46elks (text messages), Stripe (payments), Anthropic (writing our emails to studios we contact), Sentry (error reports) and Google Fonts (fonts).${PIXEL_ON ? " If you accept cookies, also Meta, see above." : ""}`
+          `The studio you send the enquiry to, and suppliers that process data on our behalf: Google Cloud and Firebase (database and files), Railway and Vercel (hosting), Resend (email), 46elks (text messages), Stripe (payments), Anthropic (writing our emails to studios we contact) and Sentry (error reports).${PIXEL_ON ? " If you accept cookies, also Meta, see above." : ""}`
         ]
       },
       {

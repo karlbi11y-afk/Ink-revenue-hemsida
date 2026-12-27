@@ -59,9 +59,6 @@ import loungeTall960 from "../../assets/ghost-ink/studio-lounge-tall-960.webp";
  * texterna säger "han" eller talar direkt till kunden.
  */
 
-const GOOGLE_FONTS_URL =
-  "https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&family=Krona+One&display=swap";
-
 // Tatueraren: namn och kontakt.
 const ARTIST = {
   firstName: "Hampus",
@@ -437,7 +434,6 @@ export function GhostInkPage({ slug }) {
 
   return (
     <div className="gi">
-      <link rel="stylesheet" href={GOOGLE_FONTS_URL} />
       {isDevPreview || isHiddenPreview ? (
         <p
           role="status"
