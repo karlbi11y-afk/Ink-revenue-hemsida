@@ -3,6 +3,7 @@ import { buildPageTitle, useJsonLd, usePageMetadata } from "../../utils/pageMeta
 import { SiteLink } from "../../utils/siteRouter";
 import { usePublicStudio } from "../../utils/publicStudio";
 import { buildStudioJsonLd } from "../../utils/studioSchema";
+import { getStudioShareImage } from "../../utils/studioShareImage";
 import { StudioLeadFormEnhanced } from "../../components/StudioLeadFormEnhanced";
 import { RollingGallery } from "../../components/RollingGallery";
 import { StudioImage } from "../../components/StudioImage";
@@ -327,7 +328,7 @@ export function GhostInkPage({ slug }) {
         : t(loadError ? "studio.metaErrorTitle" : "studio.metaFallbackTitle")
     ),
     description: studio ? t("ghostInk.metaDescription", names) : t("studio.metaDescriptionFallback"),
-    image: heroImageUrl || studio?.logoUrl || "/ink-revenue-logo.svg",
+    image: getStudioShareImage(slug, studio, language),
     path: `/studio/${slug}`,
     noIndex: !studio
   });

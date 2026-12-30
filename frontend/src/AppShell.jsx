@@ -30,7 +30,8 @@ import { splitLanguageFromPath } from "./i18n/config";
 // status 404 (sidan ritas ändå, men Google indexerar den inte):
 //  - fast adress (/priser): ROUTES i prerender.mjs, som prerendrar den och
 //    lägger den i sitemapen
-//  - adress med variabel del (/tid/:token): rewrites i vercel.json → /app.html
+//  - adress med variabel del (/studio/:slug): rewrites i vercel.json → /app.html.
+//    /betala och /tid har egna filer (se writeCustomerLinkShells i prerender.mjs)
 //
 // `metaPixel: true` = Ink Revenues egen sida för studioägare: Metas pixel får
 // laddas där efter samtycke (CookieConsent). Aldrig på sidor som studiornas

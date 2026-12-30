@@ -123,6 +123,9 @@ export function PaymentLinkPage({ token }) {
   usePageMetadata({
     title: buildPageTitle(t("paymentPage.metaTitle")),
     description: t("paymentPage.metaDescription"),
+    // Ingen bild här: Ink Revenues säljer till studior. Förhandsvisningen i sms och
+    // chattar får studions bild av api/lankkort.js.
+    image: "",
     noIndex: true
   });
 

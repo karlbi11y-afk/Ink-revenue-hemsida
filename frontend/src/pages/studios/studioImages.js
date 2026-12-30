@@ -14,7 +14,7 @@ import testStudioHero from "../../assets/test-studio/hero.svg";
 // hero:               bakgrunden i heron på StudioProfilePage, i naturlig
 //                     storlek och centrerad (.page-hero__media--natural), så
 //                     ritad för det: se test-studio/hero.svg. Byter bara
-//                     bilden; delningsbilden (og:image) är fortfarande CRM:ets.
+//                     bilden; delningsbilden väljs i utils/studioShareImage.js.
 //                     Ghost Inks hero ligger i GhostInkPage (STUDIO.heroBanner).
 //
 // ⚠️ Med en bild här syns en ny omslagsbild från CRM:et inte på den platsen,

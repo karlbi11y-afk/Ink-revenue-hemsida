@@ -8,6 +8,7 @@ import { ArtistShowcase } from "../../components/ArtistShowcase";
 import { StudioImage } from "../../components/StudioImage";
 import { buildShowcaseArtists, shouldShowArtistShowcase } from "../../utils/artistShowcase";
 import { getStudioTags } from "../../utils/studioTags";
+import { getStudioShareImage } from "../../utils/studioShareImage";
 import { useLanguage } from "../../i18n/LanguageContext";
 
 /**
@@ -105,7 +106,7 @@ export function ThemedStudioPage({ slug, theme: themePartial = {}, photos = NO_P
             styles: tags.length ? translate("studio.metaStylePart", { styles: tags.slice(0, 3).join(", ") }) : ""
           })
         : ""),
-    image: studio?.heroImageUrl || studio?.logoUrl || "/ink-revenue-logo.svg",
+    image: getStudioShareImage(slug, studio, language),
     path: `/studio/${slug}`,
     noIndex: Boolean(error),
   });

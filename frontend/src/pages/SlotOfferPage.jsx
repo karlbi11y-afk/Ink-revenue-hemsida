@@ -260,6 +260,9 @@ export function SlotOfferPage({ token }) {
   usePageMetadata({
     title: buildPageTitle(t("slotOffer.metaTitle")),
     description: t("slotOffer.metaDescription"),
+    // Ingen bild här: Ink Revenues säljer till studior. Förhandsvisningen i sms och
+    // chattar får studions bild av api/lankkort.js.
+    image: "",
     // Personlig länk från ett sms, som betallänken.
     noIndex: true
   });

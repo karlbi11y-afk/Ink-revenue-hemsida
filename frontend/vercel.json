@@ -32,7 +32,7 @@
       ]
     },
     {
-      "source": "/(ink-revenue-logo\\.svg|og-image\\.png|og-image\\.svg)",
+      "source": "/(ink-revenue-logo\\.svg|og-image\\.png|og-image\\.svg|og-royalkave[a-z-]*\\.jpg)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -47,7 +47,26 @@
       "destination": "https://inkrevenue-production.up.railway.app/api/:path*"
     },
     {
-      "source": "/:lang(en)?/:page(studio|tid|betala|studio-preview)/:rest*",
+      "source": "/:lang(en)?/:page(betala|tid)/:token",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|facebookcatalog|Facebot|WhatsApp|Twitterbot|TelegramBot|Slackbot|Slack-ImgProxy|Discordbot|LinkedInBot|SkypeUriPreview|Viber|Snapchat|Pinterestbot|redditbot|Iframely).*"
+        }
+      ],
+      "destination": "/api/lankkort"
+    },
+    {
+      "source": "/:lang(en)?/betala/:rest*",
+      "destination": "/betala.html"
+    },
+    {
+      "source": "/:lang(en)?/tid/:rest*",
+      "destination": "/tid.html"
+    },
+    {
+      "source": "/:lang(en)?/:page(studio|studio-preview)/:rest*",
       "destination": "/app.html"
     },
     {

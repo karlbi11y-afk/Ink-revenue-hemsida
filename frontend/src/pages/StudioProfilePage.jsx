@@ -11,6 +11,7 @@ import { ArtistShowcase } from "../components/ArtistShowcase";
 import { StudioImage } from "../components/StudioImage";
 import { buildShowcaseArtists, shouldShowArtistShowcase } from "../utils/artistShowcase";
 import { getStudioTags } from "../utils/studioTags";
+import { getStudioShareImage } from "../utils/studioShareImage";
 import { TEST_STUDIO_SLUGS } from "../utils/studioOrder";
 import { studioRegistry } from "./studios";
 import { studioImages } from "./studios/studioImages";
@@ -269,7 +270,7 @@ export function StudioProfilePage({
   usePageMetadata({
     title: pageTitle,
     description: pageDescription,
-    image: studio?.heroImageUrl || studio?.logoUrl || "/ink-revenue-logo.svg",
+    image: getStudioShareImage(slug, studio, language),
     path: pagePath,
     // En studio som inte finns (eller är dold) ska inte indexeras som en
     // tom sida, och inte heller InkRevenues teststudio.

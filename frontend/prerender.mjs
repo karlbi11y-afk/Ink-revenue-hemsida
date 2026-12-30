@@ -19,6 +19,8 @@
  *  - app.html: den orörda shellen utan canonical/hreflang. vercel.json skickar
  *    sajtens dynamiska vägar (betallänkar, nya studiosidor m.m.) hit, så att
  *    de inte längre får startsidans HTML med canonical till startsidan.
+ *  - betala.html, tid.html: samma shell med sidans egen titel, för kundens
+ *    personliga länkar (se writeCustomerLinkShells).
  *  - 404.html: samma shell. Vercel svarar med den och status 404 för okända
  *    adresser (förut svarade allt 200 med startsidan). Appen ritar ändå rätt
  *    sida utifrån adressen, så en väg som saknas i vercel.json syns fortfarande
@@ -34,14 +36,12 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath, pathToFileURL } from "url";
+import { SITE_URL, applyPageMetadata } from "./src/utils/pageHead.js";
 import { TEST_STUDIO_SLUGS } from "./src/utils/studioOrder.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.resolve(__dirname, "dist");
 const serverEntry = path.resolve(distDir, "server", "entry-server.js");
-
-// Speglar SITE_URL i src/utils/pageMetadata.js. Apex 308:ar till www.
-const SITE_URL = "https://www.inkrevenue.se";
 
 // Varifrån studiorna hämtas vid bygget. Samma publika API som sajten använder.
 const API_BASE = process.env.PRERENDER_API_BASE || SITE_URL;
@@ -118,46 +118,6 @@ function applyLanguageHead(html, route, language) {
     );
 }
 
-function escapeAttribute(value) {
-  return String(value)
-    .replace(/&/g, "&amp;")
-    .replace(/"/g, "&quot;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
-}
-
-/**
- * Sidans egen titel och beskrivning (som usePageMetadata satte under
- * renderingen) i stället för startsidans svenska. Länkförhandsvisare kör inte
- * JavaScript, så utan det här visade en delad /en-länk svensk text.
- */
-function applyPageMetadata(html, route, metadata) {
-  if (!metadata?.title) return html;
-
-  const title = escapeAttribute(metadata.title);
-  const description = metadata.description ? escapeAttribute(metadata.description) : "";
-  // Funktioner som ersättning: en titel med "$" ska inte tolkas som mönster.
-  const setContent = (source, pattern, value) =>
-    source.replace(pattern, (match, start, end) => `${start}${value}${end}`);
-
-  let next = html.replace(/<title>[^<]*<\/title>/, () => `<title>${title}</title>`);
-  next = setContent(next, /(<meta property="og:title"\s+content=")[^"]*(" \/>)/, title);
-  next = setContent(next, /(<meta name="twitter:title"\s+content=")[^"]*(" \/>)/, title);
-  next = setContent(next, /(<meta property="og:image:alt"\s+content=")[^"]*(" \/>)/, title);
-
-  if (description) {
-    next = setContent(next, /(<meta name="description" content=")[^"]*(" \/>)/, description);
-    next = setContent(next, /(<meta property="og:description" content=")[^"]*(" \/>)/, description);
-    next = setContent(next, /(<meta name="twitter:description" content=")[^"]*(" \/>)/, description);
-  }
-
-  if (metadata.noIndex) {
-    next = setContent(next, /(<meta name="robots" content=")[^"]*(" \/>)/, "noindex, nofollow");
-  }
-
-  return next;
-}
-
 /** JSON i en <script>: "<" kodas så att "</script>" i en text inte avslutar taggen. */
 function serializeForScript(value) {
   return JSON.stringify(value)
@@ -193,6 +153,24 @@ function buildAppShell(htmlShell) {
     .replace(/\s*<link rel="canonical" href="[^"]*" \/>/, "")
     .replace(/\s*<link rel="alternate" href="[^"]*" hreflang="[^"]*" \/>/, "")
     .replace(/\s*<meta property="og:url"\s+content="[^"]*" \/>/, "");
+}
+
+/**
+ * betala.html och tid.html: shellen för kundens personliga länkar, med sidans
+ * egen titel och utan Ink Revenues bild. app.html säger "Fler kunder till din
+ * tatueringsstudio", och det förvirrade kunder som skulle betala sin tid.
+ * vercel.json pekar hit, så filerna skrivs även om renderingen fallerar.
+ */
+function writeCustomerLinkShells(appShell, render) {
+  for (const page of ["betala", "tid"]) {
+    let html = appShell;
+    try {
+      html = applyPageMetadata(appShell, render(`/${page}/lank`).metadata);
+    } catch (err) {
+      console.warn(`[prerender] ${page}.html får startsidans taggar — render threw:`, err.message);
+    }
+    fs.writeFileSync(path.join(distDir, `${page}.html`), html, "utf-8");
+  }
 }
 
 async function fetchJson(url) {
@@ -324,7 +302,7 @@ async function main() {
       // Splice rendered HTML into the shell + sätt ruttens språksignaler,
       // titel, beskrivning och schema
       const html = applyHeadScripts(
-        applyPageMetadata(applyLanguageHead(htmlShell, route, language), route, metadata),
+        applyPageMetadata(applyLanguageHead(htmlShell, route, language), metadata),
         { jsonLd: metadata?.jsonLd, studio: studioSlug ? studios[studioSlug] : null }
       ).replace('<div id="root"></div>', () => `<div id="root">${appHtml}</div>`);
 
@@ -349,7 +327,8 @@ async function main() {
   const appShell = buildAppShell(htmlShell);
   fs.writeFileSync(path.join(distDir, "app.html"), appShell, "utf-8");
   fs.writeFileSync(path.join(distDir, "404.html"), appShell, "utf-8");
-  console.log("[prerender] ✓ app.html, 404.html");
+  writeCustomerLinkShells(appShell, render);
+  console.log("[prerender] ✓ app.html, 404.html, betala.html, tid.html");
 
   const sitemapRoutes = [...indexable]
     .filter(([, count]) => count === LANGUAGES.length)

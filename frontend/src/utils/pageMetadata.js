@@ -1,13 +1,10 @@
 import { createContext, useContext, useEffect, useRef } from "react";
 import { useLanguage } from "../i18n/LanguageContext";
 import { DEFAULT_LANGUAGE, HTML_LANG, LANGUAGES, OG_LOCALES, buildLanguagePath } from "../i18n/config";
+import { DEFAULT_IMAGE_PATH, SITE_URL, isShareCard } from "./pageHead.js";
 
 const BRAND_NAME = "Ink Revenue";
-// Sajten bor på www (apex 308:ar hit). Canonical, hreflang, sitemap och schema
-// måste peka på www, annars pekar de på en omdirigering. Speglas i prerender.mjs
-// och index.html.
-export const SITE_URL = "https://www.inkrevenue.se";
-const DEFAULT_IMAGE_PATH = "/og-image.png";
+export { SITE_URL };
 
 // Alltid mot SITE_URL, inte window.location: en förhandsdeploy eller localhost
 // ska peka canonical på produktionsadressen.
@@ -94,7 +91,7 @@ function upsertAlternateLinks(entries) {
 
 /**
  * Prerenderingen (entry-server.jsx) lägger ett tomt objekt här och läser sedan
- * sidans titel, beskrivning, robots-direktiv och schema, så att den statiska
+ * sidans titel, beskrivning, bild, robots-direktiv och schema, så att den statiska
  * HTML:en får sidans egna taggar på sidans språk. Länkförhandsvisare kör inte
  * JavaScript och såg annars startsidans svenska taggar även på /en. I
  * webbläsaren finns inget objekt.
@@ -146,6 +143,7 @@ export function buildPageTitle(title) {
 export function usePageMetadata({
   title,
   description = "",
+  // Tom sträng = ingen delningsbild alls.
   image = DEFAULT_IMAGE_PATH,
   type = "website",
   path = "",
@@ -157,6 +155,7 @@ export function usePageMetadata({
   if (serverMetadata) {
     serverMetadata.title = title || BRAND_NAME;
     serverMetadata.description = String(description || "").trim();
+    serverMetadata.image = image;
     serverMetadata.noIndex = noIndex;
   }
 
@@ -171,7 +170,8 @@ export function usePageMetadata({
     const canonicalUrl = localizedPath
       ? toAbsoluteUrl(localizedPath)
       : toAbsoluteUrl(`${window.location.pathname}${window.location.search}`);
-    const imageUrl = toAbsoluteUrl(image || DEFAULT_IMAGE_PATH);
+    const imageUrl = toAbsoluteUrl(image);
+    const shareCard = isShareCard(image);
     const resolvedTitle = title || BRAND_NAME;
     const resolvedDescription = String(description || "").trim();
 
@@ -187,14 +187,16 @@ export function usePageMetadata({
     upsertMeta("property", "og:description", resolvedDescription);
     upsertMeta("property", "og:url", canonicalUrl);
     upsertMeta("property", "og:image", imageUrl);
-    upsertMeta("property", "og:image:width", "1200");
-    upsertMeta("property", "og:image:height", "630");
-    upsertMeta("name", "twitter:card", "summary_large_image");
+    // Typen står bara i index.html och gäller og-image.png.
+    upsertMeta("property", "og:image:type", image === DEFAULT_IMAGE_PATH ? "image/png" : "");
+    upsertMeta("property", "og:image:width", shareCard ? "1200" : "");
+    upsertMeta("property", "og:image:height", shareCard ? "630" : "");
+    upsertMeta("name", "twitter:card", imageUrl ? "summary_large_image" : "summary");
     upsertMeta("name", "twitter:title", resolvedTitle);
     upsertMeta("name", "twitter:description", resolvedDescription);
     upsertMeta("name", "twitter:image", imageUrl);
-    upsertMeta("name", "twitter:image:alt", resolvedTitle);
-    upsertMeta("property", "og:image:alt", resolvedTitle);
+    upsertMeta("name", "twitter:image:alt", imageUrl ? resolvedTitle : "");
+    upsertMeta("property", "og:image:alt", imageUrl ? resolvedTitle : "");
     upsertLink("canonical", canonicalUrl);
 
     // hreflang bara på sidor som ska indexeras och som har en känd sökväg.
