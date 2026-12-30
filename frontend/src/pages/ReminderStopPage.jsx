@@ -19,6 +19,8 @@ export function ReminderStopPage({ draftId }) {
   usePageMetadata({
     title: buildPageTitle(t("reminderStop.metaTitle")),
     description: t("reminderStop.metaDescription"),
+    // Ingen bild: Ink Revenues säljer till studior, och den här länken går till kunder.
+    image: "",
     noIndex: true
   });
 

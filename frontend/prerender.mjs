@@ -19,7 +19,7 @@
  *  - app.html: den orörda shellen utan canonical/hreflang. vercel.json skickar
  *    sajtens dynamiska vägar (betallänkar, nya studiosidor m.m.) hit, så att
  *    de inte längre får startsidans HTML med canonical till startsidan.
- *  - betala.html, tid.html: samma shell med sidans egen titel, för kundens
+ *  - betala.html, tid.html, paminnelser.html: samma shell med sidans egen titel, för kundens
  *    personliga länkar (se writeCustomerLinkShells).
  *  - 404.html: samma shell. Vercel svarar med den och status 404 för okända
  *    adresser (förut svarade allt 200 med startsidan). Appen ritar ändå rätt
@@ -155,21 +155,33 @@ function buildAppShell(htmlShell) {
     .replace(/\s*<meta property="og:url"\s+content="[^"]*" \/>/, "");
 }
 
+// Avstängningen av påminnelser har inget länkkort från api/lankkort.js: det enda
+// anropet som känner studion STÄNGER AV påminnelserna. Därför finns den på båda
+// språken här, så att länkens kort följer kundens språk.
+const CUSTOMER_LINK_SHELLS = [
+  { file: "betala.html", route: "/betala/lank", language: "sv" },
+  { file: "tid.html", route: "/tid/lank", language: "sv" },
+  { file: "paminnelser.html", route: "/paminnelser/stopp/lank", language: "sv" },
+  { file: "en/paminnelser.html", route: "/paminnelser/stopp/lank", language: "en" },
+];
+
 /**
- * betala.html och tid.html: shellen för kundens personliga länkar, med sidans
+ * betala.html, tid.html m.fl.: shellen för kundens personliga länkar, med sidans
  * egen titel och utan Ink Revenues bild. app.html säger "Fler kunder till din
  * tatueringsstudio", och det förvirrade kunder som skulle betala sin tid.
  * vercel.json pekar hit, så filerna skrivs även om renderingen fallerar.
  */
 function writeCustomerLinkShells(appShell, render) {
-  for (const page of ["betala", "tid"]) {
+  for (const { file, route, language } of CUSTOMER_LINK_SHELLS) {
     let html = appShell;
     try {
-      html = applyPageMetadata(appShell, render(`/${page}/lank`).metadata);
+      const { metadata } = render(localizeRoute(route, language));
+      html = applyPageMetadata(applyLanguageHead(appShell, route, language), metadata);
     } catch (err) {
-      console.warn(`[prerender] ${page}.html får startsidans taggar — render threw:`, err.message);
+      console.warn(`[prerender] ${file} får startsidans taggar — render threw:`, err.message);
     }
-    fs.writeFileSync(path.join(distDir, `${page}.html`), html, "utf-8");
+    fs.mkdirSync(path.dirname(path.join(distDir, file)), { recursive: true });
+    fs.writeFileSync(path.join(distDir, file), html, "utf-8");
   }
 }
 
@@ -328,7 +340,7 @@ async function main() {
   fs.writeFileSync(path.join(distDir, "app.html"), appShell, "utf-8");
   fs.writeFileSync(path.join(distDir, "404.html"), appShell, "utf-8");
   writeCustomerLinkShells(appShell, render);
-  console.log("[prerender] ✓ app.html, 404.html, betala.html, tid.html");
+  console.log(`[prerender] ✓ app.html, 404.html, ${CUSTOMER_LINK_SHELLS.map(({ file }) => file).join(", ")}`);
 
   const sitemapRoutes = [...indexable]
     .filter(([, count]) => count === LANGUAGES.length)

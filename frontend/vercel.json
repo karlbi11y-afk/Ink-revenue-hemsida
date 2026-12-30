@@ -70,8 +70,12 @@
       "destination": "/app.html"
     },
     {
-      "source": "/:lang(en)?/paminnelser/stopp/:rest*",
-      "destination": "/app.html"
+      "source": "/en/paminnelser/stopp/:rest*",
+      "destination": "/en/paminnelser.html"
+    },
+    {
+      "source": "/paminnelser/stopp/:rest*",
+      "destination": "/paminnelser.html"
     },
     {
       "source": "/:lang(en)?/studio-crm-preview",

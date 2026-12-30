@@ -31,7 +31,7 @@ import { splitLanguageFromPath } from "./i18n/config";
 //  - fast adress (/priser): ROUTES i prerender.mjs, som prerendrar den och
 //    lägger den i sitemapen
 //  - adress med variabel del (/studio/:slug): rewrites i vercel.json → /app.html.
-//    /betala och /tid har egna filer (se writeCustomerLinkShells i prerender.mjs)
+//    /betala, /tid och /paminnelser har egna filer (CUSTOMER_LINK_SHELLS i prerender.mjs)
 //
 // `metaPixel: true` = Ink Revenues egen sida för studioägare: Metas pixel får
 // laddas där efter samtycke (CookieConsent). Aldrig på sidor som studiornas
