@@ -49,20 +49,22 @@ function findStudio(studios, { slug, name }) {
   return matches.length === 1 ? matches[0] : null;
 }
 
-async function buildMetadata(page, token, urlLanguage) {
+async function buildMetadata(pageName, token, urlLanguage) {
+  const page = PAGES[pageName];
   if (!/^[A-Za-z0-9_-]{16,64}$/.test(token)) return null;
 
   const [link, studios] = await Promise.all([fetchData(`${page.apiPath}/${token}`), fetchData("studios")]);
   const name = link?.studio?.name || link?.studioName;
   if (!name) return null;
 
-  const text = page[urlLanguage === "en" || link.language === "en" ? "en" : "sv"];
+  const language = urlLanguage === "en" || link.language === "en" ? "en" : "sv";
+  const text = page[language];
   const studio = findStudio(studios, { slug: link.studio?.slug, name });
 
   return {
     title: `${text.title} ${name}`,
     description: text.description,
-    image: getStudioShareImage(studio?.slug, studio || link.studio) || "",
+    image: getStudioShareImage(studio?.slug, studio || link.studio, language, pageName) || "",
     noIndex: true
   };
 }
@@ -76,7 +78,7 @@ export default async function handler(request, response) {
       if (!result.ok) throw new Error(`HTTP ${result.status}`);
       return result.text();
     }),
-    buildMetadata(PAGES[pageName], String(query.token || ""), String(query.lang || ""))
+    buildMetadata(pageName, String(query.token || ""), String(query.lang || ""))
   ]);
 
   response.setHeader("Content-Type", "text/html; charset=utf-8");

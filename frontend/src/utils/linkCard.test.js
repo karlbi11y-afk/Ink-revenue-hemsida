@@ -66,7 +66,7 @@ describe("länkkortet för /betala och /tid", () => {
     assert.equal(status, 200);
     assert.match(headers["Cache-Control"], /no-store/);
     assert.match(body, /<title>Betala din bokning hos Royalkave<\/title>/);
-    assert.match(body, /property="og:image" content="https:\/\/www\.inkrevenue\.se\/og-royalkave\.jpg"/);
+    assert.match(body, /property="og:image" content="https:\/\/www\.inkrevenue\.se\/og-royalkave-betala\.jpg"/);
     assert.match(body, /twitter:card"\s+content="summary_large_image"/);
     assert.match(body, /noindex/);
     assert.doesNotMatch(body, /Kim|750|og-image\.png|Fler kunder/);
@@ -83,13 +83,23 @@ describe("länkkortet för /betala och /tid", () => {
     assert.doesNotMatch(body, /og:image:width/);
   });
 
+  it("har bilden på kundens språk", async () => {
+    const api = {
+      "/api/public/studios": STUDIOS,
+      [`/api/public/payment-links/${TOKEN}`]: { studio: { name: "Royalkave", slug: "royalkave" }, language: "en" },
+      [`/api/public/slot-offers/${TOKEN}`]: { studioName: "Royalkave" }
+    };
+    assert.match((await openCard({ page: "betala", token: TOKEN }, api)).body, /og-royalkave-pay\.jpg/);
+    assert.match((await openCard({ page: "tid", token: TOKEN, lang: "en" }, api)).body, /og-royalkave-available\.jpg/);
+  });
+
   it("hittar studion på namnet för en erbjuden tid", async () => {
     const { body } = await openCard({ page: "tid", token: TOKEN }, {
       "/api/public/studios": STUDIOS,
       [`/api/public/slot-offers/${TOKEN}`]: { studioName: "Royalkave", customerName: "Kim" }
     });
     assert.match(body, /<title>En tid har blivit ledig hos Royalkave<\/title>/);
-    assert.match(body, /og-royalkave\.jpg/);
+    assert.match(body, /og-royalkave-ledig-tid\.jpg/);
     assert.doesNotMatch(body, /Kim/);
   });
 

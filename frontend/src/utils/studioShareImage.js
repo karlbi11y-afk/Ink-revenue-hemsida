@@ -7,21 +7,21 @@
  * mittersta 630 px, för en del appar beskär till en kvadrat. Byt filnamn när
  * bilden byts: Facebook m.fl. sparar den gamla per adress.
  *
- * sv/en: studiosidan. plain: utan uppmaningen att boka, till länkar som kunden
- * får när tiden redan är bokad (/betala) eller erbjuden (/tid).
+ * En bild per sorts länk, för texten på bilden säger vad länken gäller:
+ * studiosidan ("Boka din tid hos"), /betala och /tid.
  */
 const STUDIO_SHARE_CARDS = {
   // CRM:ets omslagsbild med ordbilden. Originalet väger 3,3 MB, för tungt för
   // en länkförhandsvisning.
   royalkave: {
-    sv: "/og-royalkave-boka.jpg",
-    en: "/og-royalkave-book.jpg",
-    plain: "/og-royalkave.jpg"
+    studio: { sv: "/og-royalkave-boka.jpg", en: "/og-royalkave-book.jpg" },
+    betala: { sv: "/og-royalkave-betala.jpg", en: "/og-royalkave-pay.jpg" },
+    tid: { sv: "/og-royalkave-ledig-tid.jpg", en: "/og-royalkave-available.jpg" }
   }
 };
 
 /** Utan egen bild: CRM:ets omslagsbild, sedan loggan. undefined = ingen alls. */
-export function getStudioShareImage(slug, studio, variant = "plain") {
+export function getStudioShareImage(slug, studio, language, page = "studio") {
   const cards = Object.hasOwn(STUDIO_SHARE_CARDS, slug || "") ? STUDIO_SHARE_CARDS[slug] : null;
-  return cards?.[variant] || cards?.plain || studio?.heroImageUrl || studio?.logoUrl || undefined;
+  return cards?.[page]?.[language] || studio?.heroImageUrl || studio?.logoUrl || undefined;
 }
